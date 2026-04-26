@@ -158,6 +158,18 @@ function SurveyContent() {
       } else if (fullText.includes("[GOTO_COMPLETE]")) {
         setGotoSynthesis(cleanText);
         setGotoMessages(finalMessages);
+        // Send synthesis to admin email
+        fetch("/api/send-synthesis", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            participantName,
+            participantRole,
+            companyName,
+            niaSynthesis,
+            gotoSynthesis: cleanText,
+          }),
+        }).catch(() => {});
         setTimeout(() => setPhase("complete"), 800);
       } else if (currentPhase === "goto") {
         setGotoMessages(finalMessages);
@@ -295,74 +307,22 @@ ${gotoSynthesis}`;
   // ── COMPLETE SCREEN ──
   if (phase === "complete") {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-8">
-            <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <h1 className="text-2xl font-semibold text-gray-900 mb-2">
-              Diagnostic Complete
-            </h1>
-            <p className="text-gray-500 text-sm">
-              Thank you, {participantName}. Both parts are done.
-            </p>
+      <div className="min-h-screen flex items-center justify-center p-6">
+        <div className="max-w-md w-full text-center">
+          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
           </div>
-
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-4">
-            <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
-              Next Step
-            </h2>
-            <p className="text-sm text-gray-700 mb-4">
-              Please copy your results below and email them to{" "}
-              <a href={`mailto:${adminEmail}`} className="text-blue-600 underline">
-                {adminEmail}
-              </a>
-              . Your responses will be aggregated anonymously with other participants.
-            </p>
-            <button
-              onClick={copyAll}
-              className="w-full py-2.5 px-4 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors flex items-center justify-center gap-2"
-            >
-              {copied ? (
-                <>
-                  <svg className="w-4 h-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  Copied to clipboard
-                </>
-              ) : (
-                <>
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  Copy all results
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-4">
-            <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
-              Part 1: Strategic Agility Synthesis
-            </h2>
-            <div
-              className="text-sm text-gray-700 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: renderMarkdown(niaSynthesis) }}
-            />
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-            <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
-              Part 2: GOTO Survey Summary
-            </h2>
-            <div
-              className="text-sm text-gray-700 leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: renderMarkdown(gotoSynthesis) }}
-            />
-          </div>
+          <h1 className="text-2xl font-semibold text-gray-900 mb-3">
+            Thank you, {participantName}.
+          </h1>
+          <p className="text-gray-500 text-sm leading-relaxed mb-2">
+            Your diagnostic session is complete.
+          </p>
+          <p className="text-gray-400 text-sm leading-relaxed">
+            Your responses have been submitted. You may now close this window.
+          </p>
         </div>
       </div>
     );
