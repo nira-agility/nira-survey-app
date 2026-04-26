@@ -49,23 +49,22 @@ function SurveyContent() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [niaMessages, gotoMessages, streamingText]);
 
-  async function startConversation(currentPhase: "nia" | "goto") {
-    setIsStreaming(true);
-    setStreamingText("");
+  function startConversation(currentPhase: "nia" | "goto") {
+    const niaOpening: Message = {
+      role: "assistant",
+      content: `Good to meet you, ${participantName}. I'm NIA.\n\nOver the next 20 minutes or so, we'll have a strategic conversation about ${companyName}. I'll ask you questions about how the organization operates, makes decisions, and responds to market signals. There are no right or wrong answers — I'm interested in your honest perspective.\n\nLet's start here: what is the most significant strategic challenge or opportunity that ${companyName} is facing right now?`,
+    };
 
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messages: [],
-        phase: currentPhase,
-        participantName,
-        participantRole,
-        companyName,
-      }),
-    });
+    const gotoOpening: Message = {
+      role: "assistant",
+      content: `Thank you for that conversation. We now move to Part 2 — a structured questionnaire covering key organizational dimensions. It should take about 10 to 15 minutes.\n\nAll your answers are confidential. Only aggregate results across all participants will be shared with leadership.\n\nFor each statement in Part 1, please rate your agreement on a scale of 1 to 6:\n1 = Strongly Disagree, 2 = Slightly Disagree, 3 = Disagree, 4 = Slightly Agree, 5 = Agree, 6 = Strongly Agree\n\nPlease think about the **entire company**, not just your own unit.\n\nLet's begin.\n\n**Statement 1:** We have a clear vision for our future.`,
+    };
 
-    await readStream(response, [], currentPhase);
+    if (currentPhase === "nia") {
+      setNiaMessages([niaOpening]);
+    } else {
+      setGotoMessages([gotoOpening]);
+    }
   }
 
   async function sendMessage(userMessage: string) {
