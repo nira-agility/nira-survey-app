@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
+
+html,
+body {
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.prose-markdown h2 {
+  @apply text-base font-semibold text-gray-900 mt-4 mb-2;
+}
+
+.prose-markdown h3 {
+  @apply text-sm font-semibold text-gray-800 mt-3 mb-1;
+}
+
+.prose-markdown p {
+  @apply text-sm text-gray-700 leading-relaxed mb-2;
+}
+
+.prose-markdown ul {
+  @apply text-sm text-gray-700 list-disc pl-4 mb-2 space-y-1;
+}
+
+.prose-markdown li {
+  @apply leading-relaxed;
+}
+
+.prose-markdown strong {
+  @apply font-semibold text-gray-900;
+}
+
+.prose-markdown table {
+  @apply w-full text-sm border-collapse mb-3;
+}
+
+.prose-markdown th {
+  @apply text-left font-semibold text-gray-700 border-b border-gray-200 pb-1 pr-3;
+}
+
+.prose-markdown td {
+  @apply text-gray-700 border-b border-gray-100 py-1 pr-3;
+}
+
+.prose-markdown hr {
+  @apply border-gray-200 my-3;
+}
